@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ministry of Textiles — Beneficiary Portal</title>
+<style>
+:root{
+  --navy:#5c3a21; --navy-dark:#2e1c10; --saffron:#ff9933; --green:#138808;
+  --gold:#b5852f; --brown-ink:#5c4033; --cream:#f7f0e6; --card:#fffaf3;
+  --border:#e4d4bd; --muted:#8a7462; --shadow:0 4px 16px rgba(74,44,26,.10);
+  --radius:10px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:"Segoe UI",Roboto,Arial,sans-serif;
+  background-color:var(--cream);
+  background-image:
+    repeating-linear-gradient(45deg, rgba(92,58,33,.05) 0, rgba(92,58,33,.05) 2px, transparent 2px, transparent 14px),
+    repeating-linear-gradient(-45deg, rgba(181,133,47,.05) 0, rgba(181,133,47,.05) 2px, transparent 2px, transparent 14px);
+  color:var(--navy-dark);
+  line-height:1.45;
+  min-height:100vh;
+}
+h1,h2,h3,h4,h5{font-family:Georgia,"Times New Roman",serif;color:var(--navy);margin:0 0 6px;}
+a{color:inherit;}
+button{font-family:inherit;cursor:pointer;}
+[hidden]{display:none !important;}
+
+/* ===== Header / gov bar (shared across all views) ===== */
+.top-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:8px 24px;
+  background:#fff;
+  border-bottom:1px solid var(--border);
+  min-height:60px;
+}
+.logo-section{display:flex;align-items:center;gap:14px;}
+.brand-mark{
+  height:38px;
+  width:auto;
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+}
+.brand-mark img{height:100%;width:auto;display:block;}
+.title h1{
+  font-size:18px;
+  margin-bottom:2px;
+}
+
+.title p{
+  margin:0;
+  font-size:11px;
+  color:var(--muted);
+}
+.digital-india{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);}
+.digital-india img{height:38px;width:auto;display:block;}
+.gov-bar{
+  background:var(--navy);
+  color:#fff;
+  font-size:11px;
+  padding:4px 24px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  text-align:center;
+  width:100%;
+  box-sizing:border-box;
+}
+
+.flag-slot{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.flag-slot svg{
+    width: 26px;
+    height: auto;
+    display: block;
+}
+
+.thread{
+    height: 4px;
+    width: 100%;
+    background: linear-gradient(
+        90deg,
+        var(--saffron),
+        #fff 50%,
+        var(--green)
+    );
+}
+
+/* ===== Sub nav (dashboard views) ===== */
+.subnav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 28px;background:#fff;border-bottom:1px solid var(--border);
+  font-size:13px;
+}
+.crumb a{color:var(--gold);text-decoration:none;}
+.crumb span{color:var(--muted);}
+
+/* ===== Buttons ===== */
+.btn{
+  border:1px solid var(--navy);background:var(--navy);color:#fff;
+  padding:9px 16px;border-radius:8px;font-size:13px;font-weight:600;transition:.15s;
+}
+.btn:hover{background:var(--navy-dark);}
+.btn.ghost{background:transparent;color:var(--navy);border-color:var(--border);}
+.btn.ghost:hover{background:#f0e6d2;}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff;}
+.btn.gold:hover{background:#8a5f1f;}
+.btn.block{width:100%;padding:12px;font-size:14px;}
+
+/* ===== Provisional note ===== */
+.provisional{
+  display:flex;align-items:flex-start;gap:10px;background:#fff8e6;
+  border-bottom:1px solid #f0d999;color:#6b5210;font-size:12.5px;
+  padding:10px 28px;
+}
+.provisional .x{margin-left:auto;background:none;border:none;font-size:16px;color:#6b5210;}
+
+/* ===== Layout container ===== */
+.container{
+  max-width:1380px;
+  margin:0 auto;
+  padding:22px 24px 32px;
+}
+
+/* ===== Landing / Login page ===== */
+.landing{
+  display:grid;
+  grid-template-columns:2fr 420px;
+  gap:18px;
+  align-items:start;
+}
+.left-panel h2{font-size:26px;}
+.left-panel .lead{color:#4a3626;font-size:14.5px;max-width:560px;margin-bottom:22px;}
+.card-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.role-card{
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:20px 18px;      /* was 16px */
+    min-height:160px;       /* add this */
+
+    text-decoration:none;
+    color:inherit;
+    box-shadow:var(--shadow);
+    transition:.2s;
+    cursor:pointer;
+}
+.role-card:hover{transform:translateY(-2px);border-color:var(--gold);}
+.role-illus{width:52px;height:52px;flex:0 0 52px;}
+.role-illus svg{width:100%;height:100%;}
+.role-body h3{font-size:16px;}
+.role-body p{font-size:12.5px;color:var(--muted);margin:0 0 8px;}
+.role-body .enter{font-size:12.5px;color:var(--gold);font-weight:600;}
+
+.login-panel{
+  width:100%;
+  max-width:420px;
+  margin-left:auto;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:22px;
+  box-shadow:var(--shadow);
+}
+.login-panel .sub{font-size:13px;color:var(--muted);margin-bottom:16px;}
+.login-title{
+    text-align:center;
+    margin-bottom:8px;
+}
+
+.login-panel .sub{
+    text-align:center;
+    margin-bottom:18px;
+}
+.field{margin-bottom:14px;}
+.field label{display:block;font-size:12.5px;font-weight:600;color:var(--navy);margin-bottom:5px;}
+.field input,.field select{
+  width:100%;padding:10px 11px;border:1px solid var(--border);border-radius:7px;
+  font-size:13.5px;background:#fdf9f2;
+}
+.field input:focus,.field select:focus{outline:2px solid var(--gold);border-color:var(--gold);}
+.login-links{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+    margin:16px 0;
+    font-size:13px;
+}
+
+.login-links a{
+    color:var(--gold);
+    text-decoration:none;
+    font-weight:600;
+}
+
+.login-links a:hover{
+    color:var(--navy);
+    text-decoration:underline;
+}
+.demo-note{
+  font-size:12px;background:#f1f6ee;border:1px solid #cfe3c4;color:#33502a;
+  padding:10px 12px;border-radius:7px;margin-bottom:12px;
+}
+.help-box{font-size:12.5px;background:#f0e6d2;border-radius:7px;padding:12px;color:#4a3626;}
+.help-box h4{font-size:13px;margin-bottom:6px;}
+.error-msg{
+  display:none;background:#fdecea;border:1px solid #f3b6b0;color:#a12b21;
+  font-size:12.5px;padding:9px 11px;border-radius:7px;margin-bottom:12px;
+}
+.error-msg.show{display:block;}
+
+/* ===== Dashboard: banner ===== */
+.bene-banner{
+  display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+  background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+  padding:20px 22px;box-shadow:var(--shadow);margin-bottom:20px;
+}
+.bene-avatar{width:60px;height:60px;flex:0 0 60px;}
+.bene-avatar svg{width:100%;height:100%;}
+.bene-id{flex:1;min-width:180px;}
+.role-tag{
+  display:inline-block;font-size:11px;font-weight:700;color:var(--gold);
+  text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px;
+}
+.bene-facts{display:flex;gap:24px;flex-wrap:wrap;}
+.fact{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:2px;}
+.fact b{color:var(--navy-dark);font-size:13.5px;}
+
+/* ===== Stats ===== */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;}
+.stat{
+  background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+  padding:16px;box-shadow:var(--shadow);
+}
+.stat .n{font-size:26px;font-weight:700;color:var(--navy);}
+.stat .l{font-size:12px;color:var(--muted);margin-top:2px;}
+.stat.accent{background:#f7ecd9;border-color:#e3c894;}
+
+/* ===== Section ===== */
+.section{margin-bottom:30px;}
+.section-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap;}
+.section-head h3{font-size:18px;}
+.count{font-size:12px;color:var(--muted);background:#f0e6d2;padding:3px 10px;border-radius:20px;}
+.search{margin-left:auto;}
+.search input{
+  padding:8px 12px;border:1px solid var(--border);border-radius:20px;font-size:13px;
+  min-width:220px;background:#fff;
+}
+.scheme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;}
+.empty{
+  grid-column:1/-1;background:#fff;border:1px dashed var(--border);border-radius:var(--radius);
+  padding:26px;text-align:center;color:var(--muted);font-size:13.5px;
+}
+
+/* ===== Scheme card ===== */
+.scheme-card{
+  background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+  box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden;
+}
+.scheme-top{display:flex;gap:12px;align-items:center;padding:16px 16px 10px;}
+.monogram{
+  width:40px;height:40px;flex:0 0 40px;border-radius:8px;color:#fff;font-weight:700;
+  display:flex;align-items:center;justify-content:center;font-size:14px;
+}
+.who h4{font-size:14.5px;margin-bottom:1px;}
+.who .full{font-size:11.5px;color:var(--muted);}
+.scheme-body{padding:0 16px 16px;flex:1;display:flex;flex-direction:column;}
+.tagline{font-size:12.5px;color:#4a3626;margin-bottom:10px;}
+.mini-benefits{margin:0 0 12px;padding-left:18px;font-size:12.5px;color:#3a2f22;}
+.mini-benefits li{margin-bottom:3px;}
+.card-actions{margin-top:auto;}
+.badge{
+  display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;
+  text-transform:uppercase;letter-spacing:.4px;
+}
+.badge.active{background:#e5f3e0;color:#2c6b1f;}
+.badge.sanctioned{background:#fdf1da;color:#8a5a12;}
+.badge.progress{background:#f1e4cf;color:#7a5a2e;}
+.kv{font-size:12.5px;color:#4a3626;margin-bottom:4px;}
+.progress-wrap{margin:10px 0;}
+.progress-label{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-bottom:4px;}
+.bar{height:7px;background:#ecdcc2;border-radius:6px;overflow:hidden;}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:6px;}
+.next{font-size:12.5px;color:var(--navy);margin-bottom:10px;}
+
+/* ===== Footer ===== */
+.footer{
+  border-top:1px solid var(--navy-dark);
+  background:var(--navy);
+  padding:12px 24px;
+  text-align:center;
+  font-size:11px;
+  color:#f0e6d2;
+}
+.footer-links{
+  margin-bottom:5px;
+}
+
+.footer-links a{
+  margin:0 8px;
+  text-decoration:none;
+  color:#f7d98f;
+  font-size:11px;
+}
+.footer-links a:hover{text-decoration:underline;}
+
+/* ===== Modal ===== */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(16,26,48,.55);display:none;
+  align-items:center;justify-content:center;padding:20px;z-index:50;
+}
+.modal-overlay.open{display:flex;}
+.modal{
+  background:#fff;border-radius:12px;max-width:560px;width:100%;
+  max-height:88vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.3);
+}
+.modal-head{display:flex;align-items:center;gap:14px;padding:20px 22px;border-bottom:1px solid var(--border);position:relative;}
+.modal-head .full{font-size:12px;color:var(--muted);}
+.modal-head h3{font-size:17px;}
+.close{position:absolute;right:16px;top:14px;background:none;border:none;font-size:22px;color:var(--muted);}
+.modal-body{padding:18px 22px;}
+.meta-row{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:#4a3626;margin-bottom:10px;}
+.modal-body h5{font-size:13.5px;margin-top:16px;color:var(--gold);}
+.modal-body ul.check{list-style:none;padding:0;margin:6px 0;}
+.modal-body ul.check li{font-size:13px;padding-left:20px;position:relative;margin-bottom:5px;}
+.modal-body ul.check li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700;}
+.modal-body ul.doc{padding-left:18px;font-size:13px;margin:6px 0;}
+.modal-body ol{padding-left:18px;font-size:13px;margin:6px 0;}
+.apply-form{margin-top:16px;background:#f6ecdd;border:1px solid var(--border);border-radius:8px;padding:14px;}
+.apply-form h5{margin-top:0;}
+.apply-form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.modal-foot{display:flex;justify-content:flex-end;gap:10px;padding:16px 22px;border-top:1px solid var(--border);}
+
+/* ===== Toast ===== */
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--navy-dark);color:#fff;padding:12px 20px;border-radius:8px;
+  font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+/* Registration Popup */
+
+.popup-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.45);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+
+.popup-overlay.show{
+    display:flex;
+}
+
+.popup{
+    width:480px;
+    background:#fff;
+    border-radius:10px;
+    padding:25px;
+    box-shadow:0 15px 40px rgba(0,0,0,.3);
+}
+
+.popup h2{
+    margin-bottom:18px;
+}
+
+.popup .field{
+    margin-bottom:14px;
+}
+
+.popup input,
+.popup select{
+    width:100%;
+    padding:10px;
+    border:1px solid var(--border);
+    border-radius:6px;
+}
+
+.popup-footer{
+    display:flex;
+    justify-content:flex-end;
+    gap:10px;
+    margin-top:20px;
+}
+/* ===== Responsive ===== */
+@media (max-width:860px){
+  .landing{grid-template-columns:1fr;}
+  .stats{grid-template-columns:repeat(2,1fr);}
+  .card-grid{grid-template-columns:1fr;}
+  .apply-form .row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ SHARED HEADER (always visible) ============ -->
+<header class="top-header">
+  <div class="logo-section">
+    <div class="brand-mark" data-brand-mark></div>
+    <div class="title">
+      <h1>Ministry of Textiles</h1>
+      <p>Government of India</p>
+    </div>
+  </div>
+  <div class="digital-india" data-digital-india></div>
+</header>
+<div class="gov-bar"><span class="flag-slot" data-flag></span>&nbsp;Government of India · Ministry of Textiles</div>
+<div class="thread" aria-hidden="true"></div>
+
+<!-- ============ LOGIN / LANDING VIEW ============ -->
+<div id="loginView">
+  <main class="container landing">
+    <section class="left-panel">
+      <h2>Empowering India's Textile Ecosystem</h2>
+      <p class="lead">One place to discover schemes, benefits, registrations and training for
+        everyone in the textile value chain. Log in on the right to see the schemes you've
+        availed and the schemes you can apply for.</p>
+      <div class="card-grid">
+        <div class="role-card" tabindex="0" data-goto="farmer" role="button" aria-label="Open Farmers dashboard">
+          <div class="role-illus" data-role-icon="farmer"></div>
+          <div class="role-body">
+            <h3>Farmers</h3>
+            <p>Support for cotton, jute and silk fibre-crop farmers.</p>
+            <span class="enter">Login as farmer →</span>
+          </div>
+        </div>
+        <div class="role-card" tabindex="0" data-goto="weaver" role="button" aria-label="Open Weavers dashboard">
+          <div class="role-illus" data-role-icon="weaver"></div>
+          <div class="role-body">
+            <h3>Weavers</h3>
+            <p>Handloom, yarn, welfare and marketing support.</p>
+            <span class="enter">Login as weaver →</span>
+          </div>
+        </div>
+        <div class="role-card" tabindex="0" data-goto="industrialist" role="button" aria-label="Open Industrialists dashboard">
+          <div class="role-illus" data-role-icon="industrialist"></div>
+          <div class="role-body">
+            <h3>Industrialists</h3>
+            <p>Manufacturing incentives, textile parks and upgradation.</p>
+            <span class="enter">Login as industrialist →</span>
+          </div>
+        </div>
+        <div class="role-card" tabindex="0" data-goto="student" role="button" aria-label="Open Students dashboard">
+          <div class="role-illus" data-role-icon="student"></div>
+          <div class="role-body">
+            <h3>Students</h3>
+            <p>Skilling, stipend, certification and placement.</p>
+            <span class="enter">Login as student →</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="login-panel">
+  <h2 class="login-title">Beneficiary Login</h2>
+  <p class="sub">Sign in to your personalised dashboard and services.</p>
+
+      <div class="error-msg" id="loginError">Invalid Beneficiary ID or Password for the selected category. Please try again.</div>
+
+      <div class="field">
+        <label for="roleSelect">I am a</label>
+        <select id="roleSelect">
+          <option value="farmer">Farmer</option>
+          <option value="weaver">Weaver</option>
+          <option value="industrialist">Industrialist</option>
+          <option value="student">Student</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="beneId">Beneficiary ID</label>
+        <input type="text" id="beneId" placeholder="Enter your Beneficiary ID" autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="benePass">Password</label>
+        <input type="password" id="benePass" placeholder="Enter password" autocomplete="current-password">
+      </div>
+
+      <button class="btn block" id="loginBtn">Login to dashboard</button>
+
+      <div class="login-links">
+    <a href="#" id="forgotPasswordLink">Forgot Password?</a>
+
+    <span>|</span>
+
+    <a href="#" id="registerLink">New Registration</a>
+</div>
+
+      <div class="help-box">
+        <h4>Need assistance?</h4>
+        Email: support-textiles@gov.in<br>
+        Helpline: 1800-123-4567
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-links">
+
+    <a href="#" class="footerPopup"
+       data-title="Policies & Guidelines"
+       data-type="policy">
+       Policies & Guidelines
+    </a>
+
+    <a href="#" class="footerPopup"
+       data-title="Information Security"
+       data-type="security">
+       Information Security
+    </a>
+
+    <a href="#" class="footerPopup"
+       data-title="Terms & Conditions"
+       data-type="terms">
+       Terms & Conditions
+    </a>
+
+    <a href="#" class="footerPopup"
+       data-title="Contact Us"
+       data-type="contact">
+       Contact Us
+    </a>
+
+</div>
+    <p>© 2026 Ministry of Textiles, Government of India. All Rights Reserved.</p>
+  </footer>
+</div>
+
+<!-- ============ DASHBOARD VIEW (shown after login) ============ -->
+<div id="dashboardView" hidden>
+  <nav class="subnav">
+    <div class="crumb"><a href="#" id="homeLink">Home</a> › <span id="dashCrumb">Dashboard</span></div>
+    <button class="btn ghost" id="logoutBtn">Log out</button>
+  </nav>
+
+
+  <main class="container">
+    <section class="bene-banner" id="beneBanner"></section>
+    <section class="stats" id="statsRow"></section>
+
+    <section class="section">
+      <div class="section-head">
+        <h3>Schemes you've availed</h3>
+        <span class="count" id="availedCount"></span>
+      </div>
+      <div class="scheme-grid" id="availedGrid"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h3>Schemes you can avail</h3>
+        <span class="count" id="availableCount"></span>
+        <div class="search"><input type="search" id="schemeSearch" placeholder="Search schemes…" aria-label="Search available schemes"></div>
+      </div>
+      <div class="scheme-grid" id="availableGrid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-links">
+      <a href="#">Policies &amp; Guidelines</a>
+      <a href="#">Information Security</a>
+      <a href="#">Terms &amp; Conditions</a>
+      <a href="#">Contact Us</a>
+    </div>
+    <p>© 2026 Ministry of Textiles, Government of India. All Rights Reserved.</p>
+  </footer>
+</div>
+
+<div class="modal-overlay" id="modalOverlay"></div>
+<div class="popup-overlay" id="registerPopup">
+
+    <div class="popup">
+
+        <h2>Beneficiary Registration</h2>
+
+        <div class="field">
+            <label>Full Name</label>
+            <input type="text" id="regName">
+        </div>
+
+        <div class="field">
+            <label>Date of Birth</label>
+            <input type="date" id="regDOB">
+        </div>
+
+        <div class="field">
+            <label>Gender</label>
+
+            <select id="regGender">
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Beneficiary Type</label>
+
+            <select id="regRole">
+                <option>Farmer</option>
+                <option>Weaver</option>
+                <option>Industrialist</option>
+                <option>Student</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Aadhaar Number</label>
+
+            <input
+                type="text"
+                maxlength="12"
+                id="regAadhaar"
+                placeholder="12-digit Aadhaar">
+        </div>
+
+        <div class="popup-footer">
+
+            <button class="btn ghost" id="closeRegister">
+                Cancel
+            </button>
+
+            <button class="btn gold" id="submitRegister">
+                Register
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="popup-overlay" id="forgotPopup">
+
+<div class="popup">
+
+<h2>Forgot Password</h2>
+
+<div class="field">
+<label>Beneficiary ID</label>
+<input type="text" id="forgotID">
+</div>
+
+<div class="field">
+<label>Aadhaar Number</label>
+<input type="text" maxlength="12" id="forgotAadhaar">
+</div>
+
+<div class="popup-footer">
+
+<button class="btn ghost" id="closeForgot">
+Cancel
+</button>
+
+<button class="btn gold" id="submitForgot">
+Submit
+</button>
+
+</div>
+
+</div>
+
+</div>
+<div class="popup-overlay" id="footerPopupWindow">
+
+    <div class="popup" style="max-width:700px;">
+
+        <h2 id="footerTitle"></h2>
+
+        <div id="footerContent"
+             style="max-height:400px;overflow-y:auto;line-height:1.7;">
+        </div>
+
+        <div class="popup-footer">
+
+            <button class="btn" id="closeFooterPopup">
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* =====================================================================
+   HARDCODED CREDENTIALS + SCHEME DATA
+   (This replaces the previously empty data.js — edit freely.)
+   ===================================================================== */
+var PORTAL_DATA = {
+  roles: {
+    farmer: {
+      label: "Farmer",
+      credentials: { id: "farmer1", password: "farmer@123" },
+      profile: {
+        id: "MOT-FARM-2201", name: "Ramesh Patel",
+        fields: [["Fibre crop","Jute"],["State","West Bengal"],["Land holding","3.5 acres"]]
+      },
+      availed: {
+        "nfs": { status:"Active", appliedOn:"18 Feb 2026", sanctioned:"₹32,000", disbursed:"₹18,000", progress:55, nextStep:"Certified-seed adoption verification for next retting cycle" }
+      },
+      available: ["mggsi","texeco"]
+    },
+    weaver: {
+      label: "Weaver",
+      credentials: { id: "weaver1", password: "weaver@123" },
+      profile: {
+        id: "MOT-WEAV-3110", name: "Kamala Devi",
+        fields: [["Craft","Banarasi Handloom"],["State","Uttar Pradesh"],["Loom type","Pit loom"]]
+      },
+      availed: {
+        "nhhp": { status:"Sanctioned", appliedOn:"10 Jan 2026", sanctioned:"₹18,000", disbursed:"₹18,000", progress:100, nextStep:"Benefit credited under Social Protection & Inclusion component — scheme closed" }
+      },
+      available: ["texramps","mggsi"]
+    },
+    industrialist: {
+      label: "Industrialist",
+      credentials: { id: "indust1", password: "indust@123" },
+      profile: {
+        id: "MOT-IND-5021", name: "Vikram Mehta",
+        fields: [["Unit type","Integrated Textile Unit"],["State","Maharashtra"],["Employment","210 workers"]]
+      },
+      availed: {
+        "teem": { status:"In Progress", appliedOn:"05 Dec 2025", sanctioned:"₹1.8 Cr (CGTMSE cover + capital subsidy)", disbursed:"₹45 Lakh", progress:30, nextStep:"Machinery installation inspection ahead of subsidy release" }
+      },
+      available: ["texeco","pm-mitra","nfs","texramps"]
+    },
+    student: {
+      label: "Student",
+      credentials: { id: "student1", password: "student@123" },
+      profile: {
+        id: "MOT-STU-7734", name: "Ayesha Khan",
+        fields: [["Course","Diploma in Textile Design"],["Institute","NIFT Bhopal"],["Year","2nd year"]]
+      },
+      availed: {
+        "teem": { status:"In Progress", appliedOn:"22 Jan 2026", sanctioned:"Stipend-linked apparel workforce training slot", disbursed:"1 of 3 quarterly tranches", progress:35, nextStep:"Attend Q2 industry orientation module at partner unit" }
+      },
+      available: ["texeco","texramps"]
+    }
+  },
+
+  schemes: {
+    "mggsi": {
+      name:"MGGSI", full:"Mahatma Gandhi Gram Swaraj Initiative", monogram:"MG", accent:"#b5852f",
+      tagline:"National framework for global branding, skilling and market linkages for India's handloom, handicraft and khadi artisans.",
+      authority:"MGGSI Mission Directorate, Ministry of Textiles", timeline:"Ongoing enrolment via the local Cluster Facilitation Unit (CFU)",
+      benefits:["Unified Artisan/Weaver Digital ID carrying certifications, GI tags and credit score","Skilling and export-readiness training","Aggregation support through Producer Companies, SHGs and Cooperatives","Direct Benefit Transfer for individual artisan benefits"],
+      eligibility:["Individual artisans/weavers with demonstrable craft skill","Rural youth entrepreneurs in craft-based enterprises","SHGs, Producer Companies, Cooperatives or Khadi Institutions","Farmer Producer Organisations (FPOs) with a craft-production component","ODOP clusters formally notified by DPIIT"],
+      documents:["Aadhaar card","Proof of craft skill or cluster enrolment","SHG / Producer Company / Cooperative registration (if applying as a collective)"],
+      process:["Enrol through the local ODOP/NRLM/KVIC-embedded Cluster Facilitation Unit","Get a Unified Artisan/Weaver Digital ID created with help from a Digital Saarthi","Undergo certification and quality-tier assessment","Access training, branding and market-linkage support under the national brand"]
+    },
+    "nfs": {
+      name:"National Fibre Scheme", full:"National Fibre Scheme (NFS)", monogram:"NF", accent:"#138808",
+      tagline:"Unified Central Sector Scheme covering silk, wool, jute, man-made, specialty and new-age fibre value chains.",
+      authority:"Office of the Textile Commissioner, Fibre Division, Ministry of Textiles", timeline:"FY 2026-27 to FY 2030-31 — proposal-based, DBT via APBS",
+      benefits:["Support for primary producers — sericulture, wool rearing, jute cultivation","Modernisation support for fibre extraction, spinning and weaving units","Common Facility Centres and processing-unit upgradation","Convergence support for FPOs, cooperatives and SHGs"],
+      eligibility:["Primary producers of silk, wool, jute, MMF, specialty or new-age fibres","Fibre and yarn manufacturing/processing units","Fabric & product manufacturing units (weaving, knitting, processing)","Aggregation institutions — FPOs, cooperatives, SHGs"],
+      documents:["Aadhaar card","Land/production record (primary producers) or Udyam/company registration (units)","Bank account for DBT via the Aadhaar Payment Bridge System"],
+      process:["Submit a proposal/application through the scheme's online MIS","Appraisal by the Office of the Textile Commissioner / Empowered Committee","Approval and fund allocation","Draw down component-linked support via DBT/APBS"]
+    },
+    "nhhp": {
+      name:"NHHP", full:"National Handloom and Handicraft Programme", monogram:"NH", accent:"#3d2b1a",
+      tagline:"Unified Central Sector Scheme for weavers and artisans — entrepreneurship, infrastructure, skilling, markets and social protection.",
+      authority:"Office of DC (Handlooms) & DC (Handicrafts), Ministry of Textiles", timeline:"FY 2026-27 to FY 2030-31 — cluster-based, saturation-driven",
+      benefits:["Health, life and accident insurance and pension support","MUDRA credit linkage, seed capital and incubation support","Common Facility Centres, raw-material banks and design studios","Exhibitions, e-commerce (ONDC/GeM) and GI-tagging support"],
+      eligibility:["Registered weavers and artisans in the handloom/handicraft value chain","Verified Pehchaan Card and Aadhaar authentication required","Priority to women, SC/ST, minorities, differently-abled and vulnerable groups"],
+      documents:["Pehchaan Card","Aadhaar card","Bank passbook copy (for DBT via APBS)"],
+      process:["Register at cluster level with the CDO / Implementing Agency","Scrutiny and eligibility verification at cluster level","State-level recommendation by SHPU/SPD","Final sanction by the National Programme Executive Committee (NPEC) and DBT credit"]
+    },
+    "teem": {
+      name:"TEEM", full:"Textile Expansion and Employment Scheme", monogram:"TE", accent:"#ff9933",
+      tagline:"Credit access, machinery modernisation and cluster infrastructure support for textile & apparel manufacturers of every size.",
+      authority:"Ministry of Textiles, TEEM Programme Management Unit", timeline:"FY 2026-27 to FY 2030-31",
+      benefits:["Credit guarantee cover (CGTMSE × Textile) and interest subvention on loans","Capital subsidy up to 15% (+7.5% add-on) on machinery modernisation/expansion","Plug-and-play cluster infrastructure via Viability Gap Funding","Wage support (ESIC/EPF) linked to new apparel/made-ups jobs"],
+      eligibility:["Micro, Small, Medium or Large textile & apparel manufacturer","Textile machinery manufacturers","DPIIT-recognised T&A technology/innovation entities"],
+      documents:["Udyam/company registration","Detailed project report / machinery quotation","Latest financial statements, GST & IEC registration"],
+      process:["Apply through the TEEM programme portal under the relevant pillar (finance, modernisation, cluster or innovation)","Technical/financial appraisal by the designated committee","Sanction and credit-guarantee or subsidy release","Utilisation reporting against milestones"]
+    },
+    "texeco": {
+      name:"Tex-Eco", full:"Textile Sustainability & Circularity Mission (Tex-Eco)", monogram:"TX", accent:"#5c4033",
+      tagline:"National framework for textile recycling, water & energy sustainability, and green-market readiness.",
+      authority:"National Scheme Directorate, Ministry of Textiles", timeline:"Performance-linked disbursement, tied to commissioning and verified outcomes",
+      benefits:["Support for Textile Recycling Mega-Hubs and Recovery Facilities","Zero Liquid Discharge and captive-solar infrastructure support","Centres of Excellence, seed/scale-up and challenge-award funding","Access to eMarketplace, Knowledge and Value-Chain Enablement platforms"],
+      eligibility:["Textile & apparel manufacturing units (composite mills or independent units)","MSMEs in processing, wet-processing, upcycling, recycling and garmenting","Textile clusters/industrial estates, including PM MITRA Parks","ULBs/RLBs, SHGs, cooperatives and waste-management enterprises","Startups, technology providers and research institutions"],
+      documents:["Udyam/company or institutional registration","Statutory environmental/social compliance self-declaration","Project proposal with milestone plan"],
+      process:["Submit a proposal via the Tex-Eco Scheme MIS","Verification of statutory/baseline compliance (largely self-declared)","Approval by the Scheme Steering Committee / National Scheme Directorate","Disbursement on commissioning and verified operational milestones"]
+    },
+    "pm-mitra": {
+      name:"PM MITRA 2.0", full:"PM Mega Integrated Textile Region and Apparel Park 2.0", monogram:"PM", accent:"#b5852f",
+      tagline:"Large, plug-and-play integrated textile parks spanning spinning to garmenting, with single-window clearances.",
+      authority:"State SPV / NICDC (PMA), under Project Approval Committee oversight", timeline:"2027-28 to 2032-33 — DPR appraisal and phased sanction",
+      benefits:["Ready industrial plots with common infrastructure at a single location","GoI development-capital support (~₹800 Cr/park) and competitive incentive support","Single-window clearance and handholding by the SPV","Multiple delivery routes — PPP/Master Developer, SPV-IDC, Brownfield, Hybrid or Anchor Investor-led"],
+      eligibility:["Textile manufacturing entity seeking greenfield/brownfield expansion within a designated park","Master Developer / Anchor Investor route requires minimum ₹1,000 Cr investment commitment","Depends on State-nominated SPV land and infrastructure availability"],
+      documents:["Company incorporation & project documents","Detailed Project Report (DPR)","Environmental clearance (where applicable)"],
+      process:["Apply for plot allotment or a developer role through the park SPV","DPR appraisal by NICDC (PMA) and recommendation","Sanction by the Project Approval Committee (PAC)","Sign the concession/lease-cum-development agreement and commence construction"]
+    },
+    "texramps": {
+      name:"Tex-RAMPS", full:"Textile Research, Analytics, Monitoring & Policy Support", monogram:"TR", accent:"#138808",
+      tagline:"Institutional grant ecosystem for textile research, innovation, startups and industry-academia collaboration.",
+      authority:"DMED, Ministry of Textiles (via PMU / Screening & Evaluation Committee)", timeline:"Proposal-based — appraisal, milestone-linked disbursement",
+      benefits:["Research and innovation project grants, including technical & smart textiles","Startup acceleration, hackathons and incubation support","State/district textile planning and data-systems funding","Joint industry-academia project funding"],
+      eligibility:["Research & academic institutions (IITs, NITs, NIFT, TRAs, DSIR-recognised bodies)","State Governments (for textile plans, data systems, promotion events)","MoT bodies (Central Silk Board, Textile Committee, Jute Board, Coir Board)","DPIIT-recognised startups and recognised incubators","Industry + Academia consortium (joint proposal) — not open to individuals, SHGs or informal groups on their own"],
+      documents:["Institutional registration / DPIIT recognition certificate","Detailed project proposal with budget and milestones","MoU (for industry-academia consortium applications)"],
+      process:["Register the institution on the Tex-RAMPS portal","Submit a proposal against a published circular/Expression of Interest","PMU completeness check, followed by SEC technical evaluation","Finance Division confirms budget; Apex Steering Committee grants final approval"]
+    }
+  }
+};
+
+var CURRENT_ROLE = null;
+
+/* ---------- INLINE BRANDING SVGs ---------- */
+function chakraSVG(){
+  return '<img src="data:image/webp;base64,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" alt="Ministry of Textiles logo">';
+}
+function flagSVG(){
+  return '<svg class="flag" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" aria-label="Flag of India">'+
+    '<rect width="30" height="6.67" y="0" fill="#ff9933"/>'+
+    '<rect width="30" height="6.66" y="6.67" fill="#ffffff"/>'+
+    '<rect width="30" height="6.67" y="13.33" fill="#138808"/>'+
+    '<circle cx="15" cy="10" r="2.4" fill="none" stroke="#3d2b1a" stroke-width="0.5"/></svg>';
+}
+function digitalIndiaSVG(){
+  return '<img src="data:image/jpeg;base64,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" alt="Digital India logo">';
+}
+var ROLE_ICONS = {
+  farmer: '<svg viewBox="0 0 64 64" fill="none" stroke="#5c4033" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 54V30"/><path d="M32 34c-7 0-12-4-12-11 7 0 12 4 12 11z"/><path d="M32 30c7 0 12-4 12-11-7 0-12 4-12 11z"/><path d="M14 54h36"/><circle cx="46" cy="16" r="5" fill="#b5852f" stroke="none"/></svg>',
+  weaver: '<svg viewBox="0 0 64 64" fill="none" stroke="#5c4033" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="14" width="40" height="36" rx="2"/><path d="M20 14v36M28 14v36M36 14v36M44 14v36"/><path d="M12 26h40M12 38h40" stroke="#b5852f"/></svg>',
+  industrialist: '<svg viewBox="0 0 64 64" fill="none" stroke="#5c4033" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 50V28l12 8V28l12 8V22l16 6v22z"/><path d="M12 50h40"/><rect x="20" y="42" width="5" height="8" fill="#b5852f" stroke="none"/><rect x="32" y="42" width="5" height="8" fill="#b5852f" stroke="none"/></svg>',
+  student: '<svg viewBox="0 0 64 64" fill="none" stroke="#5c4033" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 26 32 16l24 10-24 10z"/><path d="M18 32v10c0 3 6 6 14 6s14-3 14-6V32"/><path d="M56 26v12" stroke="#b5852f"/></svg>'
+};
+function roleIcon(role){ return ROLE_ICONS[role] || ROLE_ICONS.student; }
+
+function paintBranding(){
+  document.querySelectorAll("[data-brand-mark]").forEach(function(el){ el.innerHTML = chakraSVG(); });
+  document.querySelectorAll("[data-flag]").forEach(function(el){ el.innerHTML = flagSVG(); });
+  document.querySelectorAll("[data-digital-india]").forEach(function(el){ el.innerHTML = digitalIndiaSVG(); });
+  document.querySelectorAll("[data-role-icon]").forEach(function(el){ el.innerHTML = roleIcon(el.getAttribute("data-role-icon")); });
+}
+
+function esc(s){
+  return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+/* =================================================================
+   LOGIN
+================================================================= */
+function initLogin(){
+  var loginBtn = document.getElementById("loginBtn");
+  var errBox = document.getElementById("loginError");
+
+  loginBtn.addEventListener("click", attemptLogin);
+  ["beneId","benePass"].forEach(function(fid){
+    var f = document.getElementById(fid);
+    f.addEventListener("keydown", function(e){ if (e.key==="Enter") attemptLogin(); });
+  });
+
+  document.querySelectorAll("[data-goto]").forEach(function(card){
+    card.addEventListener("click", function(){
+      var role = card.getAttribute("data-goto");
+      document.getElementById("roleSelect").value = role;
+      document.getElementById("beneId").focus();
+    });
+    card.addEventListener("keydown", function(e){
+      if (e.key==="Enter" || e.key===" "){ e.preventDefault(); card.click(); }
+    });
+  });
+
+  function attemptLogin(){
+    var role = document.getElementById("roleSelect").value;
+    var id = (document.getElementById("beneId").value || "").trim();
+    var pass = (document.getElementById("benePass").value || "").trim();
+    var cfg = PORTAL_DATA.roles[role];
+    if (!cfg) return;
+
+    if (id === cfg.credentials.id && pass === cfg.credentials.password){
+      errBox.classList.remove("show");
+      openDashboard(role, cfg.profile.name);
+    } else {
+      errBox.classList.add("show");
+    }
+  }
+}
+
+/* =================================================================
+   DASHBOARD
+================================================================= */
+function openDashboard(role, name){
+  CURRENT_ROLE = role;
+  var cfg = PORTAL_DATA.roles[role];
+  if (!cfg) return;
+
+  document.getElementById("loginView").hidden = true;
+  document.getElementById("dashboardView").hidden = false;
+  document.getElementById("dashCrumb").textContent = cfg.label + " Dashboard";
+  window.scrollTo(0,0);
+
+  renderBanner(role, cfg, name || cfg.profile.name);
+  renderStats(cfg);
+  renderAvailed(cfg);
+  renderAvailable(cfg);
+}
+
+function backToLogin(){
+  CURRENT_ROLE = null;
+  document.getElementById("dashboardView").hidden = true;
+  document.getElementById("loginView").hidden = false;
+  document.getElementById("beneId").value = "";
+  document.getElementById("benePass").value = "";
+  document.getElementById("loginError").classList.remove("show");
+  window.scrollTo(0,0);
+}
+
+function renderBanner(role, cfg, name){
+  var el = document.getElementById("beneBanner");
+  var facts = cfg.profile.fields.map(function(f){
+    return '<div class="fact">'+esc(f[0])+'<b>'+esc(f[1])+'</b></div>';
+  }).join("");
+  el.innerHTML =
+    '<div class="bene-avatar">'+roleIcon(role)+'</div>'+
+    '<div class="bene-id">'+
+      '<span class="role-tag">'+esc(cfg.label)+'</span>'+
+      '<h2>'+esc(name)+'</h2>'+
+      '<div class="fact">Beneficiary ID<b>'+esc(cfg.profile.id)+'</b></div>'+
+    '</div>'+
+    '<div class="bene-facts">'+facts+'</div>';
+}
+
+function renderStats(cfg){
+  var el = document.getElementById("statsRow");
+  var availedIds = Object.keys(cfg.availed || {});
+  var availedCount = availedIds.length;
+  var availableCount = (cfg.available || []).length;
+  var sanctioned = "—", disbursed = "—";
+  if (availedIds.length){
+    var first = cfg.availed[availedIds[0]];
+    sanctioned = first.sanctioned || "—";
+    disbursed = first.disbursed || "—";
+  }
+  el.innerHTML =
+    stat(availedCount, "Schemes availed") +
+    stat(availableCount, "Schemes you can avail") +
+    statText(sanctioned, "Latest sanction", true) +
+    statText(disbursed, "Benefit status", true);
+}
+function stat(n,l){ return '<div class="stat"><div class="n">'+n+'</div><div class="l">'+esc(l)+'</div></div>'; }
+function statText(t,l,accent){
+  return '<div class="stat'+(accent?' accent':'')+'">'+
+    '<div class="n" style="font-size:15px;line-height:1.25">'+esc(t)+'</div>'+
+    '<div class="l">'+esc(l)+'</div></div>';
+}
+
+function renderAvailed(cfg){
+  var wrap = document.getElementById("availedGrid");
+  var countEl = document.getElementById("availedCount");
+  var ids = Object.keys(cfg.availed || {});
+  countEl.textContent = ids.length + (ids.length===1 ? " scheme" : " schemes");
+
+  if (!ids.length){
+    wrap.innerHTML = '<div class="empty">No schemes availed yet. Explore the schemes you can avail below and apply.</div>';
+    return;
+  }
+  wrap.innerHTML = ids.map(function(id){
+    var s = PORTAL_DATA.schemes[id]; if (!s) return "";
+    var e = cfg.availed[id];
+    var badgeClass = statusClass(e.status);
+    return '<article class="scheme-card">'+
+      '<div class="scheme-top">'+
+        '<div class="monogram" style="background:'+s.accent+'">'+esc(s.monogram)+'</div>'+
+        '<div class="who"><h4>'+esc(s.name)+'</h4><div class="full">'+esc(s.full)+'</div></div>'+
+      '</div>'+
+      '<div class="scheme-body">'+
+        '<div style="margin-bottom:10px"><span class="badge '+badgeClass+'">'+esc(e.status)+'</span></div>'+
+        '<div class="kv"><b>Applied on:</b> '+esc(e.appliedOn)+'</div>'+
+        '<div class="kv"><b>Sanctioned:</b> '+esc(e.sanctioned)+'</div>'+
+        '<div class="kv"><b>Disbursed:</b> '+esc(e.disbursed)+'</div>'+
+        '<div class="progress-wrap">'+
+          '<div class="progress-label"><span>Progress</span><span>'+e.progress+'%</span></div>'+
+          '<div class="bar"><i style="width:'+e.progress+'%"></i></div>'+
+        '</div>'+
+        '<div class="next"><b>Next:</b> '+esc(e.nextStep)+'</div>'+
+        '<div class="card-actions"><button class="btn ghost" data-open="'+id+'">View scheme details</button></div>'+
+      '</div></article>';
+  }).join("");
+}
+
+function statusClass(status){
+  var s = (status||"").toLowerCase();
+  if (s.indexOf("active")>-1) return "active";
+  if (s.indexOf("sanction")>-1) return "sanctioned";
+  return "progress";
+}
+
+function renderAvailable(cfg){
+  var wrap = document.getElementById("availableGrid");
+  var countEl = document.getElementById("availableCount");
+  var ids = (cfg.available || []).slice();
+  countEl.textContent = ids.length + (ids.length===1 ? " scheme" : " schemes");
+
+  function draw(list){
+    if (!list.length){
+      wrap.innerHTML = '<div class="empty">'+
+        (ids.length ? 'No matching schemes. Try a different search term.' :
+          'No individually eligible scheme is currently listed for this role among the shared scheme documents.') +
+        '</div>';
+      return;
+    }
+    wrap.innerHTML = list.map(function(id){
+      var s = PORTAL_DATA.schemes[id]; if (!s) return "";
+      var top = (s.benefits||[]).slice(0,3).map(function(b){ return '<li>'+esc(b)+'</li>'; }).join("");
+      return '<article class="scheme-card" data-name="'+esc((s.name+" "+s.full+" "+s.tagline).toLowerCase())+'">'+
+        '<div class="scheme-top">'+
+          '<div class="monogram" style="background:'+s.accent+'">'+esc(s.monogram)+'</div>'+
+          '<div class="who"><h4>'+esc(s.name)+'</h4><div class="full">'+esc(s.full)+'</div></div>'+
+        '</div>'+
+        '<div class="scheme-body">'+
+          '<div class="tagline">'+esc(s.tagline)+'</div>'+
+          '<ul class="mini-benefits">'+top+'</ul>'+
+          '<div class="card-actions"><button class="btn gold" data-open="'+id+'" data-apply="1">Check eligibility &amp; apply</button></div>'+
+        '</div></article>';
+    }).join("");
+  }
+  draw(ids);
+
+  var search = document.getElementById("schemeSearch");
+  search.value = "";
+  search.oninput = function(){
+    var q = this.value.trim().toLowerCase();
+    if (!q){ draw(ids); return; }
+    var filtered = ids.filter(function(id){
+      var s = PORTAL_DATA.schemes[id]; if (!s) return false;
+      return (s.name+" "+s.full+" "+s.tagline).toLowerCase().indexOf(q) > -1;
+    });
+    draw(filtered);
+  };
+}
+
+/* ---------- MODAL ---------- */
+function wireModal(){
+  var overlay = document.getElementById("modalOverlay");
+  document.body.addEventListener("click", function(e){
+    var openBtn = e.target.closest("[data-open]");
+    if (openBtn){ openModal(openBtn.getAttribute("data-open"), openBtn.hasAttribute("data-apply")); return; }
+    if (e.target.matches("[data-close]") || e.target === overlay) closeModal();
+  });
+  document.addEventListener("keydown", function(e){ if (e.key==="Escape") closeModal(); });
+}
+
+function openModal(id, showApply){
+  var s = PORTAL_DATA.schemes[id];
+  var overlay = document.getElementById("modalOverlay");
+  if (!s) return;
+
+  var benefits = (s.benefits||[]).map(function(b){ return '<li>'+esc(b)+'</li>'; }).join("");
+  var elig = (s.eligibility||[]).map(function(b){ return '<li>'+esc(b)+'</li>'; }).join("");
+  var docs = (s.documents||[]).map(function(b){ return '<li>'+esc(b)+'</li>'; }).join("");
+  var steps = (s.process||[]).map(function(b){ return '<li>'+esc(b)+'</li>'; }).join("");
+
+  var applyBlock = showApply ?
+    '<div class="apply-form">'+
+      '<h5>Apply for '+esc(s.name)+'</h5>'+
+      '<div class="row">'+
+        '<div class="field"><label>Full name</label><input type="text" id="af_name" placeholder="Your name"></div>'+
+        '<div class="field"><label>Aadhaar / ID number</label><input type="text" id="af_id" placeholder="XXXX-XXXX-XXXX"></div>'+
+      '</div>'+
+      '<div class="row">'+
+        '<div class="field"><label>Mobile number</label><input type="tel" id="af_mob" placeholder="10-digit mobile"></div>'+
+        '<div class="field"><label>District / State</label><input type="text" id="af_loc" placeholder="e.g. Surat, Gujarat"></div>'+
+      '</div>'+
+      '<div class="field" style="margin-bottom:4px"><label>Remarks (optional)</label><input type="text" id="af_note" placeholder="Anything the officer should know"></div>'+
+    '</div>' : '';
+
+  var foot = showApply ?
+    '<button class="btn ghost" data-close>Cancel</button>'+
+    '<button class="btn gold" id="submitApply" data-scheme="'+esc(s.name)+'">Submit application</button>'
+    : '<button class="btn" data-close>Close</button>';
+
+  overlay.innerHTML =
+    '<div class="modal" role="dialog" aria-modal="true" aria-label="'+esc(s.name)+' details">'+
+      '<div class="modal-head">'+
+        '<div class="monogram" style="background:'+s.accent+'">'+esc(s.monogram)+'</div>'+
+        '<div><h3>'+esc(s.name)+'</h3><div class="full">'+esc(s.full)+'</div></div>'+
+        '<button class="close" data-close aria-label="Close">&times;</button>'+
+      '</div>'+
+      '<div class="modal-body">'+
+        '<div class="meta-row"><span><b>Implementing authority:</b> '+esc(s.authority)+'</span>'+
+          '<span><b>Processing time:</b> '+esc(s.timeline)+'</span></div>'+
+        '<p style="font-size:13px;color:var(--brown-ink)">'+esc(s.tagline)+'</p>'+
+        '<h5>Benefits</h5><ul class="check">'+benefits+'</ul>'+
+        '<h5>Eligibility</h5><ul class="check">'+elig+'</ul>'+
+        '<h5>Documents required</h5><ul class="doc">'+docs+'</ul>'+
+        '<h5>How to apply</h5><ol>'+steps+'</ol>'+
+        applyBlock+
+      '</div>'+
+      '<div class="modal-foot">'+foot+'</div>'+
+    '</div>';
+
+  overlay.classList.add("open");
+  document.body.style.overflow = "hidden";
+
+  var submit = document.getElementById("submitApply");
+  if (submit) submit.addEventListener("click", function(){
+    closeModal();
+    showToast('Application for "'+submit.getAttribute("data-scheme")+'" submitted. Reference: TXT-'+refNo());
+  });
+}
+
+function closeModal(){
+  var overlay = document.getElementById("modalOverlay");
+  overlay.classList.remove("open");
+  document.body.style.overflow = "";
+}
+function refNo(){ return (Date.now()%1000000).toString().padStart(6,"0"); }
+
+/* ---------- TOAST ---------- */
+var toastTimer;
+function showToast(msg){
+  var t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 4200);
+}
+
+/* =================================================================
+   BOOT
+================================================================= */
+document.addEventListener("DOMContentLoaded", function(){
+  paintBranding();
+  initLogin();
+  wireModal();
+
+  document.getElementById("logoutBtn").addEventListener("click", backToLogin);
+  document.getElementById("homeLink").addEventListener("click", function(e){ e.preventDefault(); backToLogin(); });
+  document.getElementById("provDismiss").addEventListener("click", function(){
+    document.getElementById("provNote").style.display = "none";
+  });
+});
+const registerPopup=document.getElementById("registerPopup");
+const forgotPopup=document.getElementById("forgotPopup");
+
+document.getElementById("registerLink").onclick=function(e){
+
+e.preventDefault();
+
+registerPopup.classList.add("show");
+
+};
+
+document.getElementById("closeRegister").onclick=function(){
+
+registerPopup.classList.remove("show");
+
+};
+
+document.getElementById("submitRegister").onclick=function(){
+
+alert("Registration Successful.\n\nYour request has been submitted successfully.");
+
+registerPopup.classList.remove("show");
+
+};
+
+
+
+document.getElementById("forgotPasswordLink").onclick=function(e){
+
+e.preventDefault();
+
+forgotPopup.classList.add("show");
+
+};
+
+document.getElementById("closeForgot").onclick=function(){
+
+forgotPopup.classList.remove("show");
+
+};
+
+document.getElementById("submitForgot").onclick=function(){
+
+alert("Password reset request submitted successfully.");
+
+forgotPopup.classList.remove("show");
+
+};
+const footerPopup=document.getElementById("footerPopupWindow");
+const footerTitle=document.getElementById("footerTitle");
+const footerContent=document.getElementById("footerContent");
+
+document.querySelectorAll(".footerPopup").forEach(function(link){
+
+    link.addEventListener("click",function(e){
+
+        e.preventDefault();
+
+        var type=this.dataset.type;
+
+        footerTitle.innerHTML=this.dataset.title;
+
+        switch(type){
+
+            case "policy":
+
+footerContent.innerHTML=`
+<h4>Policies & Guidelines</h4>
+
+<p>The Ministry of Textiles Beneficiary Portal has been developed to provide transparent, efficient and citizen-centric digital services.</p>
+
+<ul>
+<li>Online registration of beneficiaries.</li>
+<li>Access to Government textile schemes.</li>
+<li>Direct Benefit Transfer (DBT) enabled services.</li>
+<li>Secure Aadhaar-based authentication.</li>
+<li>Transparent application tracking.</li>
+<li>Online grievance support.</li>
+</ul>
+
+<p>Applicants are advised to keep their profile and supporting documents updated.</p>
+`;
+
+            break;
+
+            case "security":
+
+footerContent.innerHTML=`
+
+<h4>Information Security</h4>
+
+<p>This portal follows Government of India security guidelines to ensure confidentiality, integrity and availability of citizen information.</p>
+
+<ul>
+<li>Secure Login Authentication</li>
+<li>Encrypted Data Transmission</li>
+<li>Role Based Access Control</li>
+<li>Periodic Security Audits</li>
+<li>NIC Hosting Environment</li>
+<li>Regular Backup and Disaster Recovery</li>
+<li>User Session Timeout</li>
+</ul>
+
+<p>Users should never share their password or OTP with anyone.</p>
+
+`;
+
+            break;
+
+            case "terms":
+
+footerContent.innerHTML=`
+
+<h4>Terms & Conditions</h4>
+
+<ul>
+
+<li>Only genuine beneficiaries should register.</li>
+
+<li>Providing incorrect information may result in rejection.</li>
+
+<li>The Ministry reserves the right to verify submitted documents.</li>
+
+<li>Benefits are subject to scheme eligibility.</li>
+
+<li>Submission of an application does not guarantee approval.</li>
+
+<li>Portal services may be updated without prior notice.</li>
+
+</ul>
+
+`;
+
+            break;
+
+            case "contact":
+
+footerContent.innerHTML=`
+
+<h4>Ministry of Textiles</h4>
+
+<b>Helpdesk</b>
+
+<p>
+
+Ministry of Textiles<br>
+
+Government of India<br>
+
+Udyog Bhawan<br>
+
+New Delhi – 110011
+
+</p>
+
+<b>Email</b>
+
+<p>support-textiles@gov.in</p>
+
+<b>Helpline</b>
+
+<p>1800-123-4567</p>
+
+<b>Working Hours</b>
+
+<p>Monday to Friday<br>
+
+09:30 AM – 06:00 PM</p>
+
+`;
+
+            break;
+
+        }
+
+        footerPopup.classList.add("show");
+
+    });
+
+});
+
+document.getElementById("closeFooterPopup").onclick=function(){
+
+footerPopup.classList.remove("show");
+
+};
+})();
+</script>
+</body>
+</html>
